@@ -1,6 +1,6 @@
 # Bookstore Management System
 
-A comprehensive, production-ready REST API for managing an online bookstore built with **Spring Boot 3.x**, **Spring Security 6**, **JWT Authentication**, and **Spring Data JPA**.
+A comprehensive, production-ready REST API for managing an online bookstore built with **Spring Boot 3.2**, **Java 21**, **Spring Security 6**, **JWT Authentication**, and **Spring Data JPA**.
 
 ## 🚀 Features
 
@@ -33,7 +33,7 @@ A comprehensive, production-ready REST API for managing an online bookstore buil
 
 ## 🛠 Technology Stack
 
-- **Java 17+**
+- **Java 21**
 - **Spring Boot 3.2.0**
 - **Spring Security 6**
 - **Spring Data JPA**
@@ -41,11 +41,12 @@ A comprehensive, production-ready REST API for managing an online bookstore buil
 - **JWT (JJWT 0.11.5)**
 - **Lombok**
 - **Swagger/OpenAPI 3.0**
+- **H2 (in-memory DB for tests)**
 - **Maven**
 
 ## 📋 Prerequisites
 
-- Java 17 or higher
+- Java 21 or higher
 - MySQL 8.0 or higher
 - Maven 3.6.0 or higher
 
@@ -404,10 +405,15 @@ bookstore/
 │   │   │   │   ├── BookController.java
 │   │   │   │   └── OrderController.java
 │   │   │   ├── dto/
+│   │   │   │   ├── AuthResponse.java
 │   │   │   │   ├── BookDTO.java
 │   │   │   │   ├── BookResponseDTO.java
-│   │   │   │   ├── OrderDTO.java
-│   │   │   │   └── AuthResponse.java
+│   │   │   │   ├── LoginRequest.java
+│   │   │   │   ├── OrderItemRequest.java
+│   │   │   │   ├── OrderItemResponseDTO.java
+│   │   │   │   ├── OrderRequest.java
+│   │   │   │   ├── OrderResponseDTO.java
+│   │   │   │   └── RegisterRequest.java
 │   │   │   ├── entity/
 │   │   │   │   ├── Book.java
 │   │   │   │   ├── User.java
@@ -415,13 +421,15 @@ bookstore/
 │   │   │   │   ├── OrderItem.java
 │   │   │   │   └── Role.java
 │   │   │   ├── exception/
+│   │   │   │   ├── BookOutOfStockException.java
 │   │   │   │   ├── GlobalExceptionHandler.java
-│   │   │   │   ├── ResourceNotFoundException.java
-│   │   │   │   └── BookOutOfStockException.java
+│   │   │   │   ├── InvalidCredentialsException.java
+│   │   │   │   └── ResourceNotFoundException.java
 │   │   │   ├── repository/
 │   │   │   │   ├── BookRepository.java
-│   │   │   │   ├── UserRepository.java
-│   │   │   │   └── OrderRepository.java
+│   │   │   │   ├── OrderItemRepository.java
+│   │   │   │   ├── OrderRepository.java
+│   │   │   │   └── UserRepository.java
 │   │   │   ├── security/
 │   │   │   │   ├── JwtService.java
 │   │   │   │   └── JwtAuthenticationFilter.java
@@ -432,8 +440,10 @@ bookstore/
 │   │   └── resources/
 │   │       └── application.properties
 │   └── test/
-│       └── java/com/bookstore/
-│           └── BookstoreManagementApplicationTests.java
+│       ├── java/com/bookstore/
+│       │   └── BookstoreManagementApplicationTests.java
+│       └── resources/
+│           └── application-test.properties
 └── pom.xml
 ```
 
@@ -453,7 +463,7 @@ java -jar target/bookstore-management-system-1.0.0.jar
 
 Create `Dockerfile`:
 ```dockerfile
-FROM openjdk:17-jdk-slim
+FROM eclipse-temurin:21-jdk-jammy
 COPY target/bookstore-management-system-1.0.0.jar app.jar
 ENTRYPOINT ["java","-jar","/app.jar"]
 ```
@@ -472,8 +482,17 @@ This project is open source and available under the MIT License.
 
 For issues or questions, please create an issue in the repository.
 
+## 📋 Changelog
+
+### Latest
+- Upgraded to **Java 21**
+- Added **H2** in-memory database dependency for tests (fixes context load failure)
+- Fixed `LazyInitializationException` in `OrderService.getOrderById()` and `getUserOrders()` by adding `@Transactional(readOnly = true)`
+- Fixed `createOrder` returning an empty items list in the response
+- Added `@NotNull`, `@NotEmpty`, and `@Valid` validation to `OrderRequest.items`
+
 ---
 
 **Created by Shubhang Mishra**
 
-**Built with ❤️ using Spring Boot 3.x**
+**Built with ❤️ using Spring Boot 3.2 & Java 21**
